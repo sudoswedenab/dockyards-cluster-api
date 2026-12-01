@@ -19,7 +19,6 @@ import (
 	dockyardsv1 "github.com/sudoswedenab/dockyards-backend/api/v1alpha3"
 	apiextensionsv1 "k8s.io/apiextensions-apiserver/pkg/apis/apiextensions/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-	"k8s.io/utils/ptr"
 	clusterv1 "sigs.k8s.io/cluster-api/api/core/v1beta2"
 )
 
@@ -73,11 +72,11 @@ func mockCRD(kind, plural, group, version string) *apiextensionsv1.CustomResourc
 							Properties: map[string]apiextensionsv1.JSONSchemaProps{
 								"spec": {
 									Type:                   objectType,
-									XPreserveUnknownFields: ptr.To(true),
+									XPreserveUnknownFields: new(true),
 								},
 								"status": {
 									Type:                   objectType,
-									XPreserveUnknownFields: ptr.To(true),
+									XPreserveUnknownFields: new(true),
 								},
 							},
 						},
