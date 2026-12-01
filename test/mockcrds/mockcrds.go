@@ -24,12 +24,14 @@ import (
 )
 
 var (
-	DockyardsNode     = mockCRD(dockyardsv1.NodeKind, "nodes", dockyardsv1.GroupVersion, apiextensionsv1.NamespaceScoped)
-	DockyardsCluster  = mockCRD(dockyardsv1.ClusterKind, "clusters", dockyardsv1.GroupVersion, apiextensionsv1.NamespaceScoped)
-	DockyardsWorkload = mockCRD(dockyardsv1.WorkloadKind, "workloads", dockyardsv1.GroupVersion, apiextensionsv1.NamespaceScoped)
-	ClusterAPIMachine = mockCRD("Machine", "machines", clusterv1.GroupVersion, apiextensionsv1.NamespaceScoped)
-	ClusterAPICluster = mockCRD("Cluster", "clusters", clusterv1.GroupVersion, apiextensionsv1.NamespaceScoped)
-	TalosControlPlane = mockCRD("TalosControlPlane", "taloscontrolplanes", controlplanev1.GroupVersion, apiextensionsv1.NamespaceScoped)
+	DockyardsNode         = mockCRD(dockyardsv1.NodeKind, "nodes", dockyardsv1.GroupVersion, apiextensionsv1.NamespaceScoped)
+	DockyardsCluster      = mockCRD(dockyardsv1.ClusterKind, "clusters", dockyardsv1.GroupVersion, apiextensionsv1.NamespaceScoped)
+	DockyardsWorkload     = mockCRD(dockyardsv1.WorkloadKind, "workloads", dockyardsv1.GroupVersion, apiextensionsv1.NamespaceScoped)
+	ClusterAPIMachine     = mockCRD("Machine", "machines", clusterv1.GroupVersion, apiextensionsv1.NamespaceScoped)
+	ClusterAPICluster     = mockCRD("Cluster", "clusters", clusterv1.GroupVersion, apiextensionsv1.NamespaceScoped)
+	TalosControlPlane     = mockCRD("TalosControlPlane", "taloscontrolplanes", controlplanev1.GroupVersion, apiextensionsv1.NamespaceScoped)
+	DockyardsOrganization = mockCRD(dockyardsv1.OrganizationKind, "organizations", dockyardsv1.GroupVersion, apiextensionsv1.ClusterScoped)
+	DockyardsNodePool     = mockCRD(dockyardsv1.NodePoolKind, "nodepools", dockyardsv1.GroupVersion, apiextensionsv1.NamespaceScoped)
 
 	CRDs = []*apiextensionsv1.CustomResourceDefinition{
 		DockyardsNode,
@@ -38,6 +40,8 @@ var (
 		ClusterAPIMachine,
 		ClusterAPICluster,
 		TalosControlPlane,
+		DockyardsOrganization,
+		DockyardsNodePool,
 	}
 )
 

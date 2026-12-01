@@ -10,7 +10,7 @@ require (
 	github.com/onsi/gomega v1.39.1
 	github.com/siderolabs/cluster-api-control-plane-provider-talos v0.6.5
 	github.com/spf13/pflag v1.0.10
-	github.com/sudoswedenab/dockyards-backend/api v0.0.0-20260909110026-98ca22a3105e
+	github.com/sudoswedenab/dockyards-backend/api v0.0.0-20261201124500-0946b88306d9
 	k8s.io/api v0.37.0
 	k8s.io/apiextensions-apiserver v0.37.0
 	k8s.io/apimachinery v0.37.0

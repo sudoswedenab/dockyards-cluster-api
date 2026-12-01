@@ -125,6 +125,15 @@ func (r *MachineReconciler) reconcileDockyardsNode(ctx context.Context, machine 
 		return ctrl.Result{}, err
 	}
 
+	addresses := []string{}
+	for _, machineAddress := range machine.Status.Addresses {
+		if machineAddress.Type != clusterv1.MachineInternalIP {
+			continue
+		}
+
+		addresses = append(addresses, machineAddress.Address)
+	}
+
 	operationResult, err := controllerutil.CreateOrPatch(ctx, r.Client, &dockyardsNode, func() error {
 		dockyardsNode.OwnerReferences = []metav1.OwnerReference{
 			{
@@ -152,6 +161,8 @@ func (r *MachineReconciler) reconcileDockyardsNode(ctx context.Context, machine 
 		if machine.Status.NodeInfo != nil {
 			dockyardsNode.Status.SystemInfo = machine.Status.NodeInfo
 		}
+
+		dockyardsNode.Status.Addresses = addresses
 
 		return nil
 	})
